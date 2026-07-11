@@ -1,0 +1,80 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "smspm",
+  "title": "SMSPM",
+  "description": "Send SMS, check delivery status, and view your balance via SMSPM (smspm.com) — a pay-per-SMS platform with carrier-direct pricing across 190+ countries.",
+  "icon": "extension-icon.png",
+  "author": "alesav",
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "send-sms",
+      "title": "Send SMS",
+      "subtitle": "SMSPM",
+      "description": "Send an SMS to a single recipient",
+      "mode": "view"
+    },
+    {
+      "name": "get-sms-status",
+      "title": "Get SMS Status",
+      "subtitle": "SMSPM",
+      "description": "Look up delivery status by message ID",
+      "mode": "view"
+    },
+    {
+      "name": "check-balance",
+      "title": "Check SMSPM Balance",
+      "subtitle": "SMSPM",
+      "description": "Show your current SMSPM account balance",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "hash",
+      "type": "password",
+      "required": true,
+      "title": "API Hash",
+      "description": "Find this at SMSPM App → API (app.smspm.com/app/api)"
+    },
+    {
+      "name": "token",
+      "type": "password",
+      "required": true,
+      "title": "API Token",
+      "description": "Click \"Manage API Tokens\" on the API page to generate one"
+    },
+    {
+      "name": "defaultSender",
+      "type": "textfield",
+      "required": false,
+      "title": "Default Sender ID",
+      "description": "Pre-fills the Sender ID field in Send SMS. Leave blank to type it each time.",
+      "default": "SMSPM.com"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.22",
+    "@raycast/utils": "^2.2.7"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "22.5.4",
+    "@types/react": "^19.0.10",
+    "eslint": "^8.57.0",
+    "nock": "^14.0.16",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "scripts": {
+    "build": "ray build --skip-types -e dist -o dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "test": "node --experimental-strip-types --test \"test/**/*.test.mjs\""
+  }
+}
